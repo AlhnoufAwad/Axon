@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Invoices </title>
+   
+</head>
+
+<body class="login">
+    <header class="header">
+        <ul>
+            <li><a href="Dashboard.html" class="active"><i class="fas fa-arrow-right"></i> العودة للوحة التحكم</a></li>
+            <li><a href="LogIn.html" class="active">تسجيل خروج <i class="fas fa-sign-out-alt"></i></a></li>
+        </ul>
+           <h2> <a href="HomePage.html" class="logo">AXON </a></h2>
+    </header>
+
+    <div class="invoices-container">
+
+        <div class="page-title-section">
+            <h1><i class="fas fa-file-invoice-dollar"></i> الفواتير والمدفوعات</h1>
+            <p>سجل كامل لجميع معاملاتك المالية على منصة AXON</p>
+        </div>
+
+        <div class="invoice-summary">
+            <div class="summary-card">
+                <div class="summary-icon total"><i class="fas fa-wallet"></i></div>
+                <div class="summary-info">
+                    <h3>2,450 ر.س</h3>
+                    <p>إجمالي المدفوعات</p>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon paid"><i class="fas fa-check-circle"></i></div>
+                <div class="summary-info">
+                    <h3>5 فواتير</h3>
+                    <p>مدفوعة بنجاح</p>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon pending"><i class="fas fa-clock"></i></div>
+                <div class="summary-info">
+                    <h3>1 فاتورة</h3>
+                    <p>قيد الانتظار</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="invoices-toolbar">
+            <div class="toolbar-left">
+                <div class="search-box">
+                    <input type="text" placeholder="ابحث عن فاتورة..." id="searchInput" oninput="filterInvoices()">
+                    <i class="fas fa-search"></i>
+                </div>
+                <select class="filter-select" id="statusFilter" onchange="filterInvoices()">
+                    <option value="all">كل الحالات</option>
+                    <option value="paid">مدفوعة</option>
+                    <option value="pending">قيد الانتظار</option>
+
+                </select>
+                <select class="filter-select" id="yearFilter" onchange="filterInvoices()">
+                    <option value="all">كل السنوات</option>
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
+                </select>
+            </div>
+            <button class="download-all-btn" onclick="downloadAll()">
+                <i class="fas fa-download"></i> تحميل الكل PDF
+            </button>
+        </div>
+
+        <div class="invoices-table-wrapper">
+            <table class="invoices-table" id="invoicesTable">
+                <thead>
+                    <tr>
+                        <th>رقم الفاتورة</th>
+                        <th>الدورة / الخدمة</th>
+                        <th>تاريخ الإصدار</th>
+                        <th>المبلغ</th>
+                        <th>طريقة الدفع</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="invoicesBody">
+                </tbody>
+            </table>
+
+            <div class="pagination">
+                <button class="page-btn" onclick="changePage(-1)"><i class="fas fa-chevron-right"></i></button>
+                <button class="page-btn active" id="p1">1</button>
+                <button class="page-btn" id="p2">2</button>
+                <button class="page-btn" onclick="changePage(1)"><i class="fas fa-chevron-left"></i></button>
+            </div>
+        </div>
+
+    </div>
+
+   <footer>
+    <div class="footer-content">
+        
+        <div class="footer-section">
+            <h4>روابط سريعة</h4>
+            <ul>
+                <li><a href="HomePage.html">الرئيسية</a></li>
+                    <li><a href="Policy.html">سياسات الموقع</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>تواصل معنا</h4>
+            <ul>
+                <li><a href="mailto:coursey@gmail.com">📧 axon@gmail.com</a></li>
+                <li><a href="tel:+966500000000">📱 966500000000+</a></li>
+                <li>📍 المملكة العربية السعودية</li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>تابعنا</h4>
+            <div class="social-links">
+                <a href="#" target="_blank"><i class="fa-brands fa-x-twitter"></i> منصة X</a>
+                <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i> انستغرام</a>
+                <a href="#" target="_blank"><i class="fa-brands fa-linkedin"></i> لينكد إن</a>
+            </div>
+        </div>
+        <div class="footer-section">
+            <h3>AXON</h3>
+            <p>منصة تعليمية متخصصة في الدورات التقنية الحديثة</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>  جميع الحقوق محفوظة AXON 2026&copy;</p>
+    </div>
+    </footer>
+
+    <!-- Invoice Modal -->
+    <div class="modal-overlay" id="invoiceModal">
+        <div class="invoice-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-invoice"></i> تفاصيل الفاتورة</h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn primary" onclick="printInvoice()">
+                    <i class="fas fa-print"></i> طباعة
+                </button>
+                <button class="modal-btn primary" onclick="downloadInvoice()">
+                    <i class="fas fa-download"></i> تحميل PDF
+                </button>
+                <button class="modal-btn secondary" onclick="closeModal()">
+                    <i class="fas fa-times"></i> إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+     <script src="main.js"></script>
+
+</body>
+</html>

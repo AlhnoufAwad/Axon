@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>مشاهدة الدورة </title>
+    <style>
+        .course-player-container {
+            padding-top: 100px;
+            display: flex;
+            min-height: 100vh;
+            background: #080258;
+        }
+
+        /* Sidebar */
+        .course-sidebar {
+            width: 380px;
+            background: rgba(255, 255, 255, 0.98);
+            height: calc(100vh - 100px);
+            overflow-y: auto;
+            position: fixed;
+            left: 0;
+            top: 100px;
+            border-left: 3px solid #080258;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+        }
+
+        .sidebar-header {
+            background: linear-gradient(135deg, #080258, #433d97);
+            padding: 25px 20px;
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .sidebar-header h2 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .course-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .course-progress-fill {
+            height: 100%;
+            background: #4caf50;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            font-size: 13px;
+            margin-top: 6px;
+            opacity: 0.9;
+        }
+
+        .lessons-list {
+            padding: 15px 0;
+        }
+
+        .lesson-section {
+            margin-bottom: 5px;
+        }
+
+        .section-title {
+            padding: 15px 20px;
+            background: #f5f5f5;
+            font-weight: bold;
+            color: #333;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .section-title:hover {
+            background: #e8e8e8;
+        }
+
+        .section-title i {
+            transition: transform 0.3s;
+        }
+
+        .section-title.collapsed i {
+            transform: rotate(-90deg);
+        }
+
+        .section-lessons {
+            display: block;
+        }
+
+        .section-lessons.collapsed {
+            display: none;
+        }
+
+        .lesson-item {
+            padding: 14px 20px 14px 40px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .lesson-item:hover {
+            background: #f8f6ff;
+        }
+
+        .lesson-item.active {
+            background: #f0ebff;
+            border-right: 4px solid #080258;
+        }
+
+        .lesson-item.completed {
+            opacity: 0.7;
+        }
+
+        .lesson-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .lesson-icon.video {
+            background: rgba(8, 2, 88, 0.1);
+            color: #080258;
+        }
+
+        .lesson-icon.completed {
+            background: #4caf50;
+            color: #fff;
+        }
+
+        .lesson-info {
+            flex: 1;
+        }
+
+        .lesson-title {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .lesson-duration {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .lesson-lock {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Main Content */
+        .course-main {
+            flex: 1;
+            margin-left: 380px;
+            padding: 30px 40px 60px;
+        }
+
+        .video-player-wrapper {
+            background: #000;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .video-player {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 60px;
+            position: relative;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .video-player:hover .video-overlay {
+            opacity: 1;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.95);
+            color: #080258;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            pointer-events: all;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+        }
+
+        .video-controls {
+            background: rgba(0,0,0,0.85);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+        .lesson-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .lesson-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .lesson-header h1 {
+            font-size: 28px;
+            color: #080258;
+            margin-bottom: 8px;
+        }
+
+        .lesson-meta {
+            display: flex;
+            gap: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .lesson-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mark-complete-btn {
+            padding: 12px 28px;
+            background: #4caf50;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-family: system-ui;
+        }
+
+        .mark-complete-btn:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+
+        .mark-complete-btn.completed {
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        .lesson-description {
+            line-height: 1.8;
+            color: #444;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .lesson-resources {
+            background: #f8f6ff;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .lesson-resources h3 {
+            font-size: 18px;
+            color: #080258;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #fff;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+
+        .resource-item:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .resource-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(8, 2, 88, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #080258;
+            font-size: 18px;
+        }
+
+        .resource-info {
+            flex: 1;
+        }
+
+        .resource-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .resource-size {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .download-btn {
+            padding: 8px 16px;
+            background: #080258;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: system-ui;
+        }
+
+        .download-btn:hover {
+            background: #433d97;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: none;
+            font-family: system-ui;
+        }
+
+        .nav-btn.prev {
+            background: rgba(8, 2, 88, 0.1);
+            color: #080258;
+        }
+
+        .nav-btn.next {
+            background: linear-gradient(135deg, #080258, #433d97);
+            color: #fff;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .course-sidebar {
+                width: 320px;
+            }
+            .course-main {
+                margin-left: 320px;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .course-sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: 0;
+                left: 0;
+            }
+            .course-main {
+                margin-left: 0;
+                padding: 20px 15px 40px;
+            }
+        }
+    </style>
+</head>
+
+<body class="login">
+    <header class="header">
+        <ul>
+            <li><a href="Dashboard.html" class="active"><i class="fas fa-arrow-right"></i> لوحة التحكم</a></li>
+        </ul>
+        <h2><a href="HomePage.html" class="logo">AXON</a></h2>
+    </header>
+
+    <div class="course-player-container">
+        
+        <!-- Sidebar -->
+        <div class="course-sidebar">
+            <div class="sidebar-header">
+                <h2>التصميم الجرافيكي الشامل</h2>
+                <div class="course-progress-bar">
+                    <div class="course-progress-fill" style="width: 35%"></div>
+                </div>
+                <p class="progress-text">7 من 20 درس مكتمل (35%)</p>
+            </div>
+
+            <div class="lessons-list">
+                <!-- Section 1 -->
+                <div class="lesson-section">
+                    <div class="section-title" onclick="toggleSection(this)">
+                        <span><i class="fas fa-book"></i> الفصل الأول: أساسيات التصميم</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="section-lessons">
+                        <div class="lesson-item active" onclick="loadLesson(1)">
+                            <div class="lesson-icon completed">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">مقدمة في التصميم الجرافيكي</div>
+                                <div class="lesson-duration">12:34</div>
+                            </div>
+                        </div>
+                        <div class="lesson-item completed" onclick="loadLesson(2)">
+                            <div class="lesson-icon completed">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">عناصر التصميم الأساسية</div>
+                                <div class="lesson-duration">18:22</div>
+                            </div>
+                        </div>
+                        <div class="lesson-item" onclick="loadLesson(3)">
+                            <div class="lesson-icon video">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">النظرية اللونية المتقدمة</div>
+                                <div class="lesson-duration">22:15</div>
+                            </div>
+                        </div>
+                        <div class="lesson-item" onclick="loadLesson(4)">
+                            <div class="lesson-icon video">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">الطباعة والخطوط</div>
+                                <div class="lesson-duration">16:40</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2 -->
+                <div class="lesson-section">
+                    <div class="section-title" onclick="toggleSection(this)">
+                        <span><i class="fas fa-laptop"></i> الفصل الثاني: Adobe Photoshop</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="section-lessons">
+                        <div class="lesson-item" onclick="loadLesson(5)">
+                            <div class="lesson-icon video">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">واجهة البرنامج والأدوات</div>
+                                <div class="lesson-duration">25:10</div>
+                            </div>
+                        </div>
+                        <div class="lesson-item" onclick="loadLesson(6)">
+                            <div class="lesson-icon video">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">الطبقات والأقنعة</div>
+                                <div class="lesson-duration">20:33</div>
+                            </div>
+                        </div>
+                        <div class="lesson-item" onclick="loadLesson(7)">
+                            <div class="lesson-icon video">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">تعديل الصور الاحترافي</div>
+                                <div class="lesson-duration">28:45</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3 -->
+                <div class="lesson-section">
+                    <div class="section-title collapsed" onclick="toggleSection(this)">
+                        <span><i class="fas fa-vector-square"></i> الفصل الثالث: Adobe Illustrator</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="section-lessons collapsed">
+                        <div class="lesson-item" onclick="loadLesson(8)">
+                            <div class="lesson-icon video">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">البداية مع Illustrator</div>
+                                <div class="lesson-duration">19:22</div>
+                            </div>
+                        </div>
+                        <div class="lesson-item" onclick="loadLesson(9)">
+                            <div class="lesson-icon video">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">الرسم بأداة Pen</div>
+                                <div class="lesson-duration">24:18</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="course-main">
+            <div class="video-player-wrapper">
+                <div class="video-player">
+                    <i class="fas fa-play-circle"></i>
+                    <div class="video-overlay">
+                        <div class="play-button" onclick="alert('تشغيل الفيديو')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <!-- Video element would go here -->
+                </div>
+            </div>
+
+            <div class="lesson-content">
+                <div class="lesson-header">
+                    <div>
+                        <h1>مقدمة في التصميم الجرافيكي</h1>
+                        <div class="lesson-meta">
+                            <span><i class="fas fa-clock"></i> 12:34</span>
+                            <span><i class="fas fa-eye"></i> 1,245 مشاهدة</span>
+                            <span><i class="fas fa-calendar"></i> تم الرفع في 15 يناير 2026</span>
+                        </div>
+                    </div>
+                    <button class="mark-complete-btn" onclick="markComplete(this)">
+                        <i class="fas fa-check-circle"></i> تحديد كمكتمل
+                    </button>
+                </div>
+
+                <div class="lesson-description">
+                    <p>في هذا الدرس سنتعرف على المفاهيم الأساسية للتصميم الجرافيكي وأهميته في العصر الرقمي الحالي. سنغطي:</p>
+                    <ul style="margin: 15px 0 15px 30px; line-height: 2;">
+                        <li>تعريف التصميم الجرافيكي ومجالاته</li>
+                        <li>الأدوات والبرامج المستخدمة في التصميم</li>
+                        <li>العناصر الأساسية للتصميم الناجح</li>
+                        <li>أمثلة عملية من تصاميم احترافية</li>
+                    </ul>
+                    <p>بنهاية هذا الدرس ستكون لديك فكرة واضحة عن مجال التصميم الجرافيكي وما ستتعلمه في هذه الدورة.</p>
+                </div>
+
+                <div class="lesson-resources">
+                    <h3><i class="fas fa-paperclip"></i> ملفات ومرفقات الدرس</h3>
+                    <div class="resource-item">
+                        <div class="resource-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="resource-info">
+                            <div class="resource-name">ملخص الدرس الأول.pdf</div>
+                            <div class="resource-size">2.4 MB</div>
+                        </div>
+                        <button class="download-btn" onclick="alert('تحميل الملف...')">
+                            <i class="fas fa-download"></i> تحميل
+                        </button>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-icon">
+                            <i class="fas fa-file-archive"></i>
+                        </div>
+                        <div class="resource-info">
+                            <div class="resource-name">أمثلة تصاميم.zip</div>
+                            <div class="resource-size">8.7 MB</div>
+                        </div>
+                        <button class="download-btn" onclick="alert('تحميل الملف...')">
+                            <i class="fas fa-download"></i> تحميل
+                        </button>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="nav-btn prev" disabled>
+                        <i class="fas fa-chevron-right"></i> الدرس السابق
+                    </button>
+                    <button class="nav-btn next" onclick="alert('الانتقال للدرس التالي')">
+                        الدرس التالي <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+</div>
+  <script src="main.js"></script>
+</body>
+</html>

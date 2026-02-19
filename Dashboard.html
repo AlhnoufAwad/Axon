@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>لوحة التحكم - Dashboard</title>
+</head>
+
+<body class="login">
+   <header class="header">
+      <ul>
+          <li><a href="HomePage.html" class="active">الرئيسية</a></li>
+          <li><a href="Courses.html" class="active">الدورات </a></li>
+          <li><a href="mailto:coursey@gmail.com" class="active">تواصل معنا </a></li>
+          <li><a href="Cart.html" class="active"> <i class="fa-solid fa-cart-shopping"></i> السلة</a></li>
+          <li><a href="LogIn.html" class="active">تسجيل خروج <i class="fas fa-sign-out-alt"></i></a></li>
+
+     </ul>
+           <h2> <a href="HomePage.html" class="logo">AXON </a></h2>
+
+   </header>
+
+   <div class="dashboard-container">
+       
+       <!-- قسم الترحيب والبيانات الشخصية -->
+       <div class="welcome-section">
+           <div class="user-profile">
+               <div class="profile-header">
+                   <div class="profile-avatar">
+                       <i class="fas fa-user-circle"></i>
+                   </div>
+                   <div class="profile-info">
+                       <h2>مرحباً، أحمد محمد</h2>
+                       <p class="user-email"><i class="fas fa-envelope"></i> ahmed@gmail.com</p>
+                       <p class="user-join"><i class="fas fa-calendar"></i> عضو منذ يناير 2026</p>
+                   </div>
+                   <button class="edit-profile-btn">
+                       <i class="fas fa-edit"></i> تعديل الملف الشخصي
+                   </button>
+               </div>
+           </div>
+
+           <!-- إحصائيات سريعة -->
+           <div class="stats-grid">
+               <div class="stat-card">
+                   <div class="stat-icon">
+                       <i class="fas fa-book"></i>
+                   </div>
+                   <div class="stat-info">
+                       <h3>5</h3>
+                       <p>دورات مسجلة</p>
+                   </div>
+               </div>
+
+               <div class="stat-card">
+                   <div class="stat-icon">
+                       <i class="fas fa-check-circle"></i>
+                   </div>
+                   <div class="stat-info">
+                       <h3>3</h3>
+                       <p>دورات مكتملة</p>
+                   </div>
+               </div>
+
+               <div class="stat-card">
+                   <div class="stat-icon">
+                       <i class="fas fa-clock"></i>
+                   </div>
+                   <div class="stat-info">
+                       <h3>2</h3>
+                       <p>دورات جارية</p>
+                   </div>
+               </div>
+
+               <div class="stat-card">
+                   <div class="stat-icon">
+                       <i class="fas fa-certificate"></i>
+                   </div>
+                   <div class="stat-info">
+                       <h3>3</h3>
+                       <p>شهادات حاصل عليها</p>
+                   </div>
+               </div>
+           </div>
+       </div>
+
+       <!-- قسم الدورات -->
+       <div class="dashboard-section">
+           <div class="section-header">
+               <h2><i class="fas fa-graduation-cap"></i> دوراتي</h2>
+               <a href="Courses.html" class="view-all-btn">تصفح المزيد <i class="fas fa-arrow-left"></i></a>
+           </div>
+
+           <!-- تبويبات الدورات -->
+           <div class="course-tabs">
+               <button class="tab-btn active" data-tab="ongoing">الدورات الجارية</button>
+               <button class="tab-btn" data-tab="completed">الدورات المكتملة</button>
+               <button class="tab-btn" data-tab="saved">الدورات المحفوظة</button>
+           </div>
+
+           <!-- محتوى الدورات الجارية -->
+           <div class="tab-content active" id="ongoing">
+               <div class="my-courses-grid">
+                   
+                   <div class="my-course-card">
+                       <div class="course-thumbnail">
+                           <i class="fas fa-code"></i>
+                       </div>
+                       <div class="course-details">
+                           <h3>أساسيات البرمجة بلغة Python</h3>
+                           <p class="course-instructor"><i class="fas fa-user"></i> م. خالد أحمد</p>
+                           <div class="progress-container">
+                               <div class="progress-bar">
+                                   <div class="progress-fill" style="width: 65%"></div>
+                               </div>
+                               <span class="progress-text">65% مكتمل</span>
+                           </div>
+                           <button class="continue-btn">
+                               <i class="fas fa-play"></i> متابعة التعلم
+                           </button>
+                       </div>
+                   </div>
+
+                   <div class="my-course-card">
+                       <div class="course-thumbnail">
+                           <i class="fas fa-laptop-code"></i>
+                       </div>
+                       <div class="course-details">
+                           <h3>تطوير المواقع بـ HTML & CSS</h3>
+                           <p class="course-instructor"><i class="fas fa-user"></i> م. سارة عبدالله</p>
+                           <div class="progress-container">
+                               <div class="progress-bar">
+                                   <div class="progress-fill" style="width: 40%"></div>
+                               </div>
+                               <span class="progress-text">40% مكتمل</span>
+                           </div>
+                           <button class="continue-btn">
+                               <i class="fas fa-play"></i> متابعة التعلم
+                           </button>
+                       </div>
+                   </div>
+
+               </div>
+           </div>
+
+           <!-- محتوى الدورات المكتملة -->
+           <div class="tab-content" id="completed">
+               <div class="my-courses-grid">
+                   
+                   <div class="my-course-card completed">
+                       <div class="course-thumbnail">
+                           <i class="fas fa-palette"></i>
+                       </div>
+                       <div class="course-details">
+                           <h3>أساسيات التصميم الجرافيكي</h3>
+                           <p class="course-instructor"><i class="fas fa-user"></i> م. ليلى حسن</p>
+                           <div class="completion-badge">
+                               <i class="fas fa-check-circle"></i> مكتمل
+                           </div>
+                           <button class="certificate-btn">
+                               <i class="fas fa-download"></i> تحميل الشهادة
+                           </button>
+                       </div>
+                   </div>
+
+                   <div class="my-course-card completed">
+                       <div class="course-thumbnail">
+                           <i class="fas fa-pen-nib"></i>
+                       </div>
+                       <div class="course-details">
+                           <h3>مبادئ UI/UX Design</h3>
+                           <p class="course-instructor"><i class="fas fa-user"></i> م. فهد العتيبي</p>
+                           <div class="completion-badge">
+                               <i class="fas fa-check-circle"></i> مكتمل
+                           </div>
+                           <button class="certificate-btn">
+                               <i class="fas fa-download"></i> تحميل الشهادة
+                           </button>
+                       </div>
+                   </div>
+
+                   <div class="my-course-card completed">
+                       <div class="course-thumbnail">
+                           <i class="fas fa-database"></i>
+                       </div>
+                       <div class="course-details">
+                           <h3>قواعد البيانات SQL</h3>
+                           <p class="course-instructor"><i class="fas fa-user"></i> م. عمر الشهري</p>
+                           <div class="completion-badge">
+                               <i class="fas fa-check-circle"></i> مكتمل
+                           </div>
+                           <button class="certificate-btn">
+                               <i class="fas fa-download"></i> تحميل الشهادة
+                           </button>
+                       </div>
+                   </div>
+
+               </div>
+           </div>
+
+           <!-- محتوى الدورات المحفوظة -->
+           <div class="tab-content" id="saved">
+               <div class="my-courses-grid">
+                   
+                   <div class="my-course-card saved">
+                       <div class="course-thumbnail">
+                           <i class="fas fa-brain"></i>
+                       </div>
+                       <div class="course-details">
+                           <h3>مقدمة في الذكاء الاصطناعي</h3>
+                           <p class="course-instructor"><i class="fas fa-user"></i> د. نورة القحطاني</p>
+                           <p class="course-price">499 ريال</p>
+                           <button class="enroll-now-btn">
+                               <i class="fas fa-shopping-cart"></i> التسجيل الآن
+                           </button>
+                       </div>
+                   </div>
+
+                   <div class="my-course-card saved">
+                       <div class="course-thumbnail">
+                           <i class="fas fa-mobile-alt"></i>
+                       </div>
+                       <div class="course-details">
+                           <h3>تطوير تطبيقات الجوال</h3>
+                           <p class="course-instructor"><i class="fas fa-user"></i> م. يوسف المالكي</p>
+                           <p class="course-price">599 ريال</p>
+                           <button class="enroll-now-btn">
+                               <i class="fas fa-shopping-cart"></i> التسجيل الآن
+                           </button>
+                       </div>
+                   </div>
+
+               </div>
+           </div>
+
+       </div>
+
+       <!-- قسم البيانات الشخصية -->
+       <div class="dashboard-section">
+           <div class="section-header">
+               <h2><i class="fas fa-user-cog"></i> البيانات الشخصية</h2>
+           </div>
+
+           <div class="personal-info-grid">
+               
+               <div class="info-card">
+                   <div class="info-header">
+                       <h3><i class="fas fa-id-card"></i> المعلومات الأساسية</h3>
+                       <button class="edit-btn"><i class="fas fa-edit"></i></button>
+                   </div>
+                   <div class="info-content">
+                       <div class="info-row">
+                           <span class="info-label">الاسم الكامل:</span>
+                           <span class="info-value">أحمد محمد العلي</span>
+                       </div>
+                       <div class="info-row">
+                           <span class="info-label">البريد الإلكتروني:</span>
+                           <span class="info-value">ahmed@gmail.com</span>
+                       </div>
+                       <div class="info-row">
+                           <span class="info-label">رقم الجوال:</span>
+                           <span class="info-value">+966 50 123 4567</span>
+                       </div>
+                       <div class="info-row">
+                           <span class="info-label">المدينة:</span>
+                           <span class="info-value">الرياض، السعودية</span>
+                       </div>
+                   </div>
+               </div>
+
+               <div class="info-card">
+                   <div class="info-header">
+                       <h3><i class="fas fa-shield-alt"></i> الأمان والخصوصية</h3>
+                       <button class="edit-btn"><i class="fas fa-edit"></i></button>
+                   </div>
+                   <div class="info-content">
+                       <div class="info-row">
+                           <span class="info-label">كلمة المرور:</span>
+                           <span class="info-value">••••••••</span>
+                       </div>
+                       <div class="info-row">
+                           <span class="info-label">المصادقة الثنائية:</span>
+                           <span class="info-value status-active">مفعلة <i class="fas fa-check-circle"></i></span>
+                       </div>
+                       <div class="info-row">
+                           <span class="info-label">آخر تسجيل دخول:</span>
+                           <span class="info-value">اليوم، 10:30 صباحاً</span>
+                       </div>
+                   </div>
+               </div>
+
+               <div class="info-card">
+                   <div class="info-header">
+                       <h3><i class="fas fa-bell"></i> الإشعارات</h3>
+                       <button class="edit-btn"><i class="fas fa-edit"></i></button>
+                   </div>
+                   <div class="info-content">
+                       <div class="info-row">
+                           <span class="info-label">إشعارات البريد:</span>
+                           <span class="info-value status-active">مفعلة <i class="fas fa-toggle-on"></i></span>
+                       </div>
+                       <div class="info-row">
+                           <span class="info-label">إشعارات الجوال:</span>
+                           <span class="info-value status-inactive">معطلة <i class="fas fa-toggle-off"></i></span>
+                       </div>
+                       <div class="info-row">
+                           <span class="info-label">النشرة الإخبارية:</span>
+                           <span class="info-value status-active">مفعلة <i class="fas fa-toggle-on"></i></span>
+                       </div>
+                   </div>
+               </div>
+
+               <div class="info-card">
+                   <div class="info-header">
+                       <h3><i class="fas fa-credit-card"></i> الاشتراكات والفواتير</h3>
+                   </div>
+                   <div class="info-content">
+                       <div class="info-row">
+                           <span class="info-label">نوع الاشتراك:</span>
+                           <span class="info-value premium-badge">عضوية مميزة <i class="fas fa-crown"></i></span>
+                       </div>
+                       <div class="info-row">
+                           <span class="info-label">تاريخ التجديد:</span>
+                           <span class="info-value">15 مارس 2026</span>
+                       </div>
+                       <div class="info-row">
+                           <span class="info-label">إجمالي المشتريات:</span>
+                           <span class="info-value">2,450 ريال</span>
+                       </div>
+                        <a href="Invoices.html" class="view-invoices-btn" style="display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;">
+                           <i class="fas fa-file-invoice"></i> عرض الفواتير
+                       </a>
+                   </div>
+               </div>
+
+           </div>
+       </div>
+
+   </div>
+
+  <footer>
+    <div class="footer-content">
+        
+        <div class="footer-section">
+            <h4>روابط سريعة</h4>
+            <ul>
+                <li><a href="HomePage.html">الرئيسية</a></li>
+                    <li><a href="Policy.html">سياسات الموقع</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>تواصل معنا</h4>
+            <ul>
+                <li><a href="mailto:coursey@gmail.com">📧 axon@gmail.com</a></li>
+                <li><a href="tel:+966500000000">📱 966500000000+</a></li>
+                <li>📍 المملكة العربية السعودية</li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>تابعنا</h4>
+            <div class="social-links">
+                <a href="#" target="_blank"><i class="fa-brands fa-x-twitter"></i> منصة X</a>
+                <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i> انستغرام</a>
+                <a href="#" target="_blank"><i class="fa-brands fa-linkedin"></i> لينكد إن</a>
+            </div>
+        </div>
+        <div class="footer-section">
+            <h3>AXON</h3>
+            <p>منصة تعليمية متخصصة في الدورات التقنية الحديثة</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>  جميع الحقوق محفوظة AXON 2026&copy;</p>
+    </div>
+    </footer>
+
+  <script src="main.js"></script>
+
+</body>
+</html>
